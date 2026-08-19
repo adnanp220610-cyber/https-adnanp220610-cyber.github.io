@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Nilai</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #222;
+      color: white;
+      font-size: 16px;
+    }
+
+    #hasil {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>📚 Kalkulator Nilai</h1>
+
+  <input type="number" id="tugas" placeholder="Nilai Tugas">
+  <input type="number" id="uts" placeholder="Nilai UTS">
+  <input type="number" id="uas" placeholder="Nilai UAS">
+
+  <button onclick="hitungNilai()">Hitung Nilai</button>
+
+  <div id="hasil"></div>
+</div>
+
+<script>
+function hitungNilai() {
+  let tugas = Number(document.getElementById("tugas").value);
+  let uts = Number(document.getElementById("uts").value);
+  let uas = Number(document.getElementById("uas").value);
+
+  if (!tugas || !uts || !uas) {
+    document.getElementById("hasil").innerHTML =
+      "⚠️ Isi semua nilai terlebih dahulu!";
+    return;
+  }
+
+  let nilai = (tugas * 0.30) + (uts * 0.30) + (uas * 0.40);
+
+  let predikat;
+
+  if (nilai >= 90) {
+    predikat = "A";
+  } else if (nilai >= 80) {
+    predikat = "B";
+  } else if (nilai >= 70) {
+    predikat = "C";
+  } else {
+    predikat = "D";
+  }
+
+  document.getElementById("hasil").innerHTML =
+    "Nilai Akhir: " + nilai.toFixed(2) +
+    "<br>Predikat: " + predikat;
+}
+</script>
+
+</body>
+  </html>
