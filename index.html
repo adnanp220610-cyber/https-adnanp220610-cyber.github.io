@@ -3,106 +3,393 @@
 <head>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8532936858884659"
      crossorigin="anonymous"></script>
-  
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kalkulator Nilai</title>
+
+  <meta name="description" content="Kalkulator Nilai Siswa untuk menghitung nilai akhir berdasarkan nilai Tugas, UTS, dan UAS. Mudah digunakan di HP.">
+
+  <title>Kalkulator Nilai Siswa - Hitung Nilai Akhir</title>
 
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      background: #f2f2f2;
+      background: #f1f5f9;
       margin: 0;
       padding: 20px;
+      color: #1e293b;
     }
 
     .container {
       max-width: 500px;
-      margin: auto;
+      margin: 30px auto;
       background: white;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      padding: 28px;
+      border-radius: 22px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 5px;
     }
 
     h1 {
-      text-align: center;
+      margin: 0;
+      font-size: 30px;
+      color: #111827;
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .weight {
+      color: #64748b;
+      font-weight: normal;
     }
 
     input {
       width: 100%;
-      padding: 12px;
-      margin: 8px 0;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 8px;
+      padding: 15px;
+      font-size: 17px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #64748b;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
     }
 
     button {
-      width: 100%;
-      padding: 13px;
-      margin-top: 10px;
+      flex: 1;
+      padding: 15px;
       border: none;
-      border-radius: 8px;
-      background: #222;
-      color: white;
+      border-radius: 12px;
       font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-hitung {
+      background: #111827;
+      color: white;
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     #hasil {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #f8fafc;
       text-align: center;
-      margin-top: 20px;
-      font-size: 20px;
+    }
+
+    .hasil-title {
+      font-size: 16px;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+
+    .nilai-akhir {
+      font-size: 42px;
       font-weight: bold;
+      color: #111827;
+      margin: 5px 0;
+    }
+
+    .predikat {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .status {
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .info {
+      margin-top: 25px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .peringatan {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      background: #fff7ed;
+      color: #c2410c;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        margin: 15px auto;
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+
+      .logo {
+        font-size: 42px;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<div class="container">
-  <h1>📚 Kalkulator Nilai</h1>
+  <div class="container">
 
-  <input type="number" id="tugas" placeholder="Nilai Tugas">
-  <input type="number" id="uts" placeholder="Nilai UTS">
-  <input type="number" id="uas" placeholder="Nilai UAS">
+    <div class="header">
+      <div class="logo">📚</div>
+      <h1>Kalkulator Nilai Siswa</h1>
+      <div class="subtitle">
+        Hitung nilai akhir dengan mudah dan cepat
+      </div>
+    </div>
 
-  <button onclick="hitungNilai()">Hitung Nilai</button>
+    <div class="input-group">
+      <label>
+        Nilai Tugas <span class="weight">(30%)</span>
+      </label>
+      <input
+        type="number"
+        id="tugas"
+        placeholder="Masukkan nilai 0 - 100"
+        min="0"
+        max="100"
+        inputmode="decimal"
+      >
+    </div>
 
-  <div id="hasil"></div>
-</div>
+    <div class="input-group">
+      <label>
+        Nilai UTS <span class="weight">(30%)</span>
+      </label>
+      <input
+        type="number"
+        id="uts"
+        placeholder="Masukkan nilai 0 - 100"
+        min="0"
+        max="100"
+        inputmode="decimal"
+      >
+    </div>
+
+    <div class="input-group">
+      <label>
+        Nilai UAS <span class="weight">(40%)</span>
+      </label>
+      <input
+        type="number"
+        id="uas"
+        placeholder="Masukkan nilai 0 - 100"
+        min="0"
+        max="100"
+        inputmode="decimal"
+      >
+    </div>
+
+    <div class="button-group">
+      <button class="btn-hitung" onclick="hitungNilai()">
+        🧮 Hitung Nilai
+      </button>
+
+      <button class="btn-reset" onclick="resetKalkulator()">
+        🔄 Reset
+      </button>
+    </div>
+
+    <div id="peringatan"></div>
+
+    <div id="hasil">
+      <div class="hasil-title">Nilai Akhir</div>
+
+      <div class="nilai-akhir" id="nilaiAkhir">
+        0
+      </div>
+
+      <div class="predikat" id="predikat">
+        Predikat -
+      </div>
+
+      <div class="status" id="status">
+        -
+      </div>
+    </div>
+
+    <div class="info">
+      <strong>Bobot Penilaian</strong><br>
+      Tugas 30% • UTS 30% • UAS 40%
+      <br><br>
+      Dibuat untuk membantu siswa belajar 📖
+    </div>
+
+  </div>
 
 <script>
-function hitungNilai() {
-  let tugas = Number(document.getElementById("tugas").value);
-  let uts = Number(document.getElementById("uts").value);
-  let uas = Number(document.getElementById("uas").value);
 
-  if (!tugas || !uts || !uas) {
-    document.getElementById("hasil").innerHTML =
-      "⚠️ Isi semua nilai terlebih dahulu!";
+function hitungNilai() {
+
+  let tugasInput = document.getElementById("tugas").value;
+  let utsInput = document.getElementById("uts").value;
+  let uasInput = document.getElementById("uas").value;
+
+  let peringatan = document.getElementById("peringatan");
+  let hasil = document.getElementById("hasil");
+
+  // Sembunyikan pesan sebelumnya
+  peringatan.style.display = "none";
+
+  // Cek apakah semua input sudah diisi
+  if (
+    tugasInput === "" ||
+    utsInput === "" ||
+    uasInput === ""
+  ) {
+    peringatan.innerHTML =
+      "⚠️ Silakan isi semua nilai terlebih dahulu!";
+
+    peringatan.style.display = "block";
+    hasil.style.display = "none";
     return;
   }
 
-  let nilai = (tugas * 0.30) + (uts * 0.30) + (uas * 0.40);
+  let tugas = Number(tugasInput);
+  let uts = Number(utsInput);
+  let uas = Number(uasInput);
 
-  let predikat;
+  // Validasi nilai
+  if (
+    tugas < 0 || tugas > 100 ||
+    uts < 0 || uts > 100 ||
+    uas < 0 || uas > 100
+  ) {
+    peringatan.innerHTML =
+      "⚠️ Nilai harus berada antara 0 sampai 100!";
 
-  if (nilai >= 90) {
-    predikat = "A";
-  } else if (nilai >= 80) {
-    predikat = "B";
-  } else if (nilai >= 70) {
-    predikat = "C";
-  } else {
-    predikat = "D";
+    peringatan.style.display = "block";
+    hasil.style.display = "none";
+    return;
   }
 
-  document.getElementById("hasil").innerHTML =
-    "Nilai Akhir: " + nilai.toFixed(2) +
-    "<br>Predikat: " + predikat;
+  // Menghitung nilai akhir
+  let nilai =
+    (tugas * 0.30) +
+    (uts * 0.30) +
+    (uas * 0.40);
+
+  let predikat;
+  let keterangan;
+
+  if (nilai >= 90) {
+    predikat = "Predikat A";
+  } else if (nilai >= 80) {
+    predikat = "Predikat B";
+  } else if (nilai >= 70) {
+    predikat = "Predikat C";
+  } else {
+    predikat = "Predikat D";
+  }
+
+  // Batas kelulusan = 70
+  if (nilai >= 70) {
+    keterangan = "✅ Lulus";
+  } else {
+    keterangan = "❌ Belum Lulus";
+  }
+
+  document.getElementById("nilaiAkhir").innerHTML =
+    nilai.toFixed(2);
+
+  document.getElementById("predikat").innerHTML =
+    predikat;
+
+  document.getElementById("status").innerHTML =
+    keterangan;
+
+  hasil.style.display = "block";
 }
+
+
+function resetKalkulator() {
+
+  document.getElementById("tugas").value = "";
+  document.getElementById("uts").value = "";
+  document.getElementById("uas").value = "";
+
+  document.getElementById("hasil").style.display = "none";
+
+  document.getElementById("peringatan").style.display = "none";
+
+}
+
 </script>
 
 </body>
 </html>
+
