@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8532936858884659"
-     crossorigin="anonymous"></script>
+
+  <!-- Google AdSense -->
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8532936858884659"
+    crossorigin="anonymous">
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Kalkulator Nilai Siswa untuk menghitung nilai akhir berdasarkan nilai Tugas, UTS, dan UAS. Mudah digunakan di HP.">
+  <meta name="description"
+    content="Kalkulator Nilai Siswa untuk menghitung nilai akhir berdasarkan nilai Tugas, UTS, dan UAS. Dilengkapi rumus, predikat nilai, cara penggunaan, dan informasi penilaian.">
+
+  <meta name="robots" content="index, follow">
 
   <title>Kalkulator Nilai Siswa - Hitung Nilai Akhir</title>
 
   <style>
+
     * {
       box-sizing: border-box;
     }
@@ -20,22 +28,23 @@
       font-family: Arial, sans-serif;
       background: #f1f5f9;
       margin: 0;
-      padding: 20px;
+      padding: 15px;
       color: #1e293b;
+      line-height: 1.6;
     }
 
     .container {
-      max-width: 500px;
-      margin: 30px auto;
+      max-width: 520px;
+      margin: 25px auto;
       background: white;
       padding: 28px;
       border-radius: 22px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
     }
 
     .header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 25px;
     }
 
     .logo {
@@ -47,12 +56,24 @@
       margin: 0;
       font-size: 30px;
       color: #111827;
+      line-height: 1.3;
     }
 
     .subtitle {
       margin-top: 10px;
       color: #64748b;
       font-size: 16px;
+    }
+
+    .intro {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 25px;
+    }
+
+    .intro h2 {
+      margin-top: 0;
     }
 
     .input-group {
@@ -175,14 +196,107 @@
       font-size: 14px;
     }
 
+    .artikel {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .artikel h2 {
+      color: #111827;
+      font-size: 22px;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .artikel h3 {
+      color: #1e293b;
+      font-size: 17px;
+      margin-top: 22px;
+      margin-bottom: 6px;
+    }
+
+    .artikel p {
+      color: #475569;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .rumus {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      color: #111827;
+      margin: 15px 0;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #111827;
+    }
+
+    td {
+      color: #475569;
+    }
+
+    .tips {
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .tips ul {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .tips li {
+      margin-bottom: 8px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
     @media (max-width: 480px) {
+
       body {
-        padding: 12px;
+        padding: 10px;
       }
 
       .container {
-        margin: 15px auto;
-        padding: 22px;
+        margin: 12px auto;
+        padding: 20px;
+        border-radius: 18px;
       }
 
       h1 {
@@ -196,26 +310,67 @@
       .button-group {
         flex-direction: column;
       }
+
+      .artikel h2 {
+        font-size: 20px;
+      }
+
     }
+
   </style>
+
 </head>
 
 <body>
 
   <div class="container">
 
+    <!-- HEADER -->
+
     <div class="header">
+
       <div class="logo">📚</div>
-      <h1>Kalkulator Nilai Siswa</h1>
+
+      <h1>
+        Kalkulator Nilai Siswa
+      </h1>
+
       <div class="subtitle">
         Hitung nilai akhir dengan mudah dan cepat
       </div>
+
     </div>
 
+
+    <!-- PENJELASAN AWAL -->
+
+    <div class="intro">
+
+      <h2>Tentang Kalkulator Nilai</h2>
+
+      <p>
+        Kalkulator Nilai Siswa adalah alat sederhana yang dapat membantu
+        menghitung nilai akhir berdasarkan nilai Tugas, UTS, dan UAS.
+      </p>
+
+      <p>
+        Masukkan nilai yang diperoleh pada setiap kolom, kemudian tekan
+        tombol <strong>Hitung Nilai</strong> untuk melihat hasil
+        perhitungan.
+      </p>
+
+    </div>
+
+
+    <!-- KALKULATOR -->
+
     <div class="input-group">
+
       <label>
-        Nilai Tugas <span class="weight">(30%)</span>
+        Nilai Tugas
+        <span class="weight">(30%)</span>
       </label>
+
       <input
         type="number"
         id="tugas"
@@ -224,12 +379,17 @@
         max="100"
         inputmode="decimal"
       >
+
     </div>
 
+
     <div class="input-group">
+
       <label>
-        Nilai UTS <span class="weight">(30%)</span>
+        Nilai UTS
+        <span class="weight">(30%)</span>
       </label>
+
       <input
         type="number"
         id="uts"
@@ -238,12 +398,17 @@
         max="100"
         inputmode="decimal"
       >
+
     </div>
 
+
     <div class="input-group">
+
       <label>
-        Nilai UAS <span class="weight">(40%)</span>
+        Nilai UAS
+        <span class="weight">(40%)</span>
       </label>
+
       <input
         type="number"
         id="uas"
@@ -252,144 +417,481 @@
         max="100"
         inputmode="decimal"
       >
+
     </div>
 
+
+    <!-- TOMBOL -->
+
     <div class="button-group">
-      <button class="btn-hitung" onclick="hitungNilai()">
+
+      <button
+        class="btn-hitung"
+        onclick="hitungNilai()">
         🧮 Hitung Nilai
       </button>
 
-      <button class="btn-reset" onclick="resetKalkulator()">
+      <button
+        class="btn-reset"
+        onclick="resetKalkulator()">
         🔄 Reset
       </button>
+
     </div>
+
+
+    <!-- PERINGATAN -->
 
     <div id="peringatan"></div>
 
-    <div id="hasil">
-      <div class="hasil-title">Nilai Akhir</div>
 
-      <div class="nilai-akhir" id="nilaiAkhir">
+    <!-- HASIL -->
+
+    <div id="hasil">
+
+      <div class="hasil-title">
+        Nilai Akhir
+      </div>
+
+      <div
+        class="nilai-akhir"
+        id="nilaiAkhir">
         0
       </div>
 
-      <div class="predikat" id="predikat">
+      <div
+        class="predikat"
+        id="predikat">
         Predikat -
       </div>
 
-      <div class="status" id="status">
+      <div
+        class="status"
+        id="status">
         -
       </div>
+
     </div>
 
+
+    <!-- INFO -->
+
     <div class="info">
-      <strong>Bobot Penilaian</strong><br>
+
+      <strong>Bobot Penilaian</strong>
+      <br>
+
       Tugas 30% • UTS 30% • UAS 40%
+
       <br><br>
-      Dibuat untuk membantu siswa belajar 📖
+
+      Kalkulator ini dibuat untuk membantu siswa
+      memahami dan menghitung nilai akhir.
+
     </div>
+
+
+    <!-- ARTIKEL / KONTEN -->
+
+    <div class="artikel">
+
+
+      <h2>
+        Cara Menggunakan Kalkulator Nilai Siswa
+      </h2>
+
+      <p>
+        Menggunakan kalkulator nilai ini cukup mudah. Kamu hanya perlu
+        memasukkan nilai Tugas, UTS, dan UAS sesuai dengan nilai yang
+        diperoleh.
+      </p>
+
+      <p>
+        Setelah semua nilai dimasukkan, tekan tombol
+        <strong>Hitung Nilai</strong>. Sistem akan menghitung nilai akhir
+        secara otomatis berdasarkan bobot masing-masing nilai.
+      </p>
+
+      <p>
+        Jika ingin melakukan perhitungan baru, tekan tombol
+        <strong>Reset</strong> untuk menghapus semua nilai sebelumnya.
+      </p>
+
+
+      <h2>
+        Rumus Menghitung Nilai Akhir
+      </h2>
+
+      <p>
+        Kalkulator ini menggunakan tiga komponen penilaian, yaitu Tugas,
+        UTS, dan UAS. Setiap komponen memiliki bobot yang berbeda.
+      </p>
+
+      <div class="rumus">
+
+        Nilai Akhir =
+        (Tugas × 30%) +
+        (UTS × 30%) +
+        (UAS × 40%)
+
+      </div>
+
+      <p>
+        Contohnya, jika seorang siswa memperoleh nilai Tugas 80,
+        UTS 75, dan UAS 90, maka nilai akhir dihitung dengan
+        mengalikan masing-masing nilai dengan bobotnya kemudian
+        menjumlahkan hasilnya.
+      </p>
+
+
+      <h2>
+        Bobot Penilaian
+      </h2>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <tr>
+            <th>Komponen</th>
+            <th>Bobot</th>
+          </tr>
+
+          <tr>
+            <td>Tugas</td>
+            <td>30%</td>
+          </tr>
+
+          <tr>
+            <td>UTS</td>
+            <td>30%</td>
+          </tr>
+
+          <tr>
+            <td>UAS</td>
+            <td>40%</td>
+          </tr>
+
+          <tr>
+            <th>Total</th>
+            <th>100%</th>
+          </tr>
+
+        </table>
+
+      </div>
+
+
+      <h2>
+        Predikat Nilai
+      </h2>
+
+      <p>
+        Sebagai informasi tambahan, kalkulator ini menggunakan pembagian
+        predikat berikut:
+      </p>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <tr>
+            <th>Rentang Nilai</th>
+            <th>Predikat</th>
+          </tr>
+
+          <tr>
+            <td>90 – 100</td>
+            <td>A</td>
+          </tr>
+
+          <tr>
+            <td>80 – 89,99</td>
+            <td>B</td>
+          </tr>
+
+          <tr>
+            <td>70 – 79,99</td>
+            <td>C</td>
+          </tr>
+
+          <tr>
+            <td>0 – 69,99</td>
+            <td>D</td>
+          </tr>
+
+        </table>
+
+      </div>
+
+      <p>
+        Dalam kalkulator ini, nilai akhir 70 atau lebih ditampilkan
+        sebagai <strong>Lulus</strong>, sedangkan nilai di bawah 70
+        ditampilkan sebagai <strong>Belum Lulus</strong>.
+      </p>
+
+      <p>
+        Perlu diperhatikan bahwa batas kelulusan dan pembagian predikat
+        dapat berbeda di setiap sekolah. Gunakan hasil kalkulator sebagai
+        alat bantu perhitungan dan sesuaikan dengan aturan sekolah.
+      </p>
+
+
+      <h2>
+        Tips Menghitung Nilai
+      </h2>
+
+      <div class="tips">
+
+        <ul>
+
+          <li>
+            Pastikan nilai yang dimasukkan berada antara 0 sampai 100.
+          </li>
+
+          <li>
+            Periksa kembali nilai Tugas, UTS, dan UAS sebelum menghitung.
+          </li>
+
+          <li>
+            Perhatikan bobot setiap komponen karena setiap nilai memiliki
+            pengaruh yang berbeda terhadap nilai akhir.
+          </li>
+
+          <li>
+            Gunakan kalkulator ini untuk membantu memahami proses
+            perhitungan nilai.
+          </li>
+
+        </ul>
+
+      </div>
+
+
+      <h2>
+        Pertanyaan yang Sering Ditanyakan
+      </h2>
+
+
+      <h3>
+        Apakah kalkulator ini bisa digunakan di HP?
+      </h3>
+
+      <p>
+        Ya. Tampilan kalkulator dirancang agar dapat digunakan melalui
+        smartphone, tablet, maupun komputer.
+      </p>
+
+
+      <h3>
+        Apakah nilai harus antara 0 sampai 100?
+      </h3>
+
+      <p>
+        Ya. Nilai yang dimasukkan harus berada pada rentang 0 sampai 100.
+        Jika nilai berada di luar rentang tersebut, kalkulator akan
+        menampilkan peringatan.
+      </p>
+
+
+      <h3>
+        Bagaimana cara menghitung nilai akhir?
+      </h3>
+
+      <p>
+        Nilai akhir dihitung dengan mengalikan nilai Tugas dengan 30%,
+        nilai UTS dengan 30%, dan nilai UAS dengan 40%, kemudian
+        menjumlahkan seluruh hasilnya.
+      </p>
+
+
+      <h3>
+        Apakah hasil kalkulator merupakan nilai resmi sekolah?
+      </h3>
+
+      <p>
+        Tidak. Kalkulator ini hanya merupakan alat bantu untuk melakukan
+        perhitungan. Nilai resmi tetap mengikuti sistem penilaian yang
+        ditetapkan oleh sekolah atau guru.
+      </p>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+      © 2026 Kalkulator Nilai Siswa
+
+      <br>
+
+      Dibuat untuk membantu siswa belajar dan menghitung nilai.
+
+    </div>
+
 
   </div>
 
-<script>
 
-function hitungNilai() {
+  <!-- JAVASCRIPT -->
 
-  let tugasInput = document.getElementById("tugas").value;
-  let utsInput = document.getElementById("uts").value;
-  let uasInput = document.getElementById("uas").value;
+  <script>
 
-  let peringatan = document.getElementById("peringatan");
-  let hasil = document.getElementById("hasil");
+    function hitungNilai() {
 
-  // Sembunyikan pesan sebelumnya
-  peringatan.style.display = "none";
+      let tugasInput =
+        document.getElementById("tugas").value;
 
-  // Cek apakah semua input sudah diisi
-  if (
-    tugasInput === "" ||
-    utsInput === "" ||
-    uasInput === ""
-  ) {
-    peringatan.innerHTML =
-      "⚠️ Silakan isi semua nilai terlebih dahulu!";
+      let utsInput =
+        document.getElementById("uts").value;
 
-    peringatan.style.display = "block";
-    hasil.style.display = "none";
-    return;
-  }
+      let uasInput =
+        document.getElementById("uas").value;
 
-  let tugas = Number(tugasInput);
-  let uts = Number(utsInput);
-  let uas = Number(uasInput);
+      let peringatan =
+        document.getElementById("peringatan");
 
-  // Validasi nilai
-  if (
-    tugas < 0 || tugas > 100 ||
-    uts < 0 || uts > 100 ||
-    uas < 0 || uas > 100
-  ) {
-    peringatan.innerHTML =
-      "⚠️ Nilai harus berada antara 0 sampai 100!";
-
-    peringatan.style.display = "block";
-    hasil.style.display = "none";
-    return;
-  }
-
-  // Menghitung nilai akhir
-  let nilai =
-    (tugas * 0.30) +
-    (uts * 0.30) +
-    (uas * 0.40);
-
-  let predikat;
-  let keterangan;
-
-  if (nilai >= 90) {
-    predikat = "Predikat A";
-  } else if (nilai >= 80) {
-    predikat = "Predikat B";
-  } else if (nilai >= 70) {
-    predikat = "Predikat C";
-  } else {
-    predikat = "Predikat D";
-  }
-
-  // Batas kelulusan = 70
-  if (nilai >= 70) {
-    keterangan = "✅ Lulus";
-  } else {
-    keterangan = "❌ Belum Lulus";
-  }
-
-  document.getElementById("nilaiAkhir").innerHTML =
-    nilai.toFixed(2);
-
-  document.getElementById("predikat").innerHTML =
-    predikat;
-
-  document.getElementById("status").innerHTML =
-    keterangan;
-
-  hasil.style.display = "block";
-}
+      let hasil =
+        document.getElementById("hasil");
 
 
-function resetKalkulator() {
+      // Sembunyikan peringatan sebelumnya
 
-  document.getElementById("tugas").value = "";
-  document.getElementById("uts").value = "";
-  document.getElementById("uas").value = "";
+      peringatan.style.display = "none";
 
-  document.getElementById("hasil").style.display = "none";
 
-  document.getElementById("peringatan").style.display = "none";
+      // Periksa apakah semua nilai sudah diisi
 
-}
+      if (
+        tugasInput === "" ||
+        utsInput === "" ||
+        uasInput === ""
+      ) {
 
-</script>
+        peringatan.innerHTML =
+          "⚠️ Silakan isi semua nilai terlebih dahulu!";
+
+        peringatan.style.display = "block";
+
+        hasil.style.display = "none";
+
+        return;
+
+      }
+
+
+      let tugas = Number(tugasInput);
+
+      let uts = Number(utsInput);
+
+      let uas = Number(uasInput);
+
+
+      // Validasi nilai
+
+      if (
+        tugas < 0 || tugas > 100 ||
+        uts < 0 || uts > 100 ||
+        uas < 0 || uas > 100
+      ) {
+
+        peringatan.innerHTML =
+          "⚠️ Nilai harus berada antara 0 sampai 100!";
+
+        peringatan.style.display = "block";
+
+        hasil.style.display = "none";
+
+        return;
+
+      }
+
+
+      // Menghitung nilai akhir
+
+      let nilai =
+        (tugas * 0.30) +
+        (uts * 0.30) +
+        (uas * 0.40);
+
+
+      let predikat;
+
+      let keterangan;
+
+
+      // Menentukan predikat
+
+      if (nilai >= 90) {
+
+        predikat = "Predikat A";
+
+      } else if (nilai >= 80) {
+
+        predikat = "Predikat B";
+
+      } else if (nilai >= 70) {
+
+        predikat = "Predikat C";
+
+      } else {
+
+        predikat = "Predikat D";
+
+      }
+
+
+      // Menentukan status kelulusan
+
+      if (nilai >= 70) {
+
+        keterangan = "✅ Lulus";
+
+      } else {
+
+        keterangan = "❌ Belum Lulus";
+
+      }
+
+
+      // Menampilkan hasil
+
+      document.getElementById("nilaiAkhir").innerHTML =
+        nilai.toFixed(2);
+
+      document.getElementById("predikat").innerHTML =
+        predikat;
+
+      document.getElementById("status").innerHTML =
+        keterangan;
+
+
+      hasil.style.display = "block";
+
+    }
+
+
+    function resetKalkulator() {
+
+      document.getElementById("tugas").value = "";
+
+      document.getElementById("uts").value = "";
+
+      document.getElementById("uas").value = "";
+
+      document.getElementById("hasil").style.display =
+        "none";
+
+      document.getElementById("peringatan").style.display =
+        "none";
+
+    }
+
+  </script>
 
 </body>
-</html>
+  </html>
+    
 
